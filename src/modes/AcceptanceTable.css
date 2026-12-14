@@ -1,0 +1,49 @@
+.option-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 32px;
+}
+
+.option-accepted {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+  margin: 0 0.5rem;
+  align-items: center;
+}
+
+.accepted-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.accepted-remaining {
+  font-size: 0.65rem;
+  color: #555;
+}
+
+.option-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.option-cost {
+  font-size: 0.75rem;
+  color: #c0392b;
+}
+
+.option-cost.best-tag {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.muted {
+  color: #999;
+}

@@ -57,36 +57,3 @@
   color: #27ae60;
   font-weight: bold;
 }
-
-.option-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  min-width: 32px;
-}
-
-.option-accepted {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  flex: 1;
-  margin: 0 0.5rem;
-  align-items: center;
-}
-
-.accepted-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-}
-
-.accepted-remaining {
-  font-size: 0.65rem;
-  color: #555;
-}
-
-.muted {
-  color: #999;
-}

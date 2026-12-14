@@ -178,7 +178,7 @@ export default function EfficiencyMode() {
         <div className="result-panel">
           <div className={lastDiscard.optimal ? 'correct' : 'incorrect'}>
             {lastDiscard.optimal
-              ? `Correct! ${tileLabel(lastDiscard.chosenTile)} is best (${lastDiscard.chosenUkeire} ukeire).`
+              ? correctMessage(lastDiscard)
               : `You chose ${tileLabel(lastDiscard.chosenTile)} (${lastDiscard.chosenUkeire} ukeire). Best was ${tileLabel(lastDiscard.bestTile)} (${lastDiscard.bestUkeire} ukeire).`}
           </div>
           {!lastDiscard.optimal && (
@@ -223,6 +223,16 @@ function tileCountsFromTiles(tiles: TileIndex[]): number[] {
     counts[tile]++;
   }
   return counts;
+}
+
+function correctMessage(result: DiscardResult): string {
+  const tied = result.options
+    .filter(o => o.value === result.bestUkeire && o.tile !== result.chosenTile)
+    .map(o => tileLabel(o.tile));
+  const chosen = tileLabel(result.chosenTile);
+  return tied.length === 0
+    ? `Correct! ${chosen} is best (${result.chosenUkeire} ukeire).`
+    : `Correct! ${chosen} ties for best with ${tied.join(', ')} (${result.chosenUkeire} ukeire).`;
 }
 
 function tileLabel(tile: TileIndex): string {

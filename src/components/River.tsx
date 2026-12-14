@@ -21,12 +21,9 @@ export default function River({ discards, onSelect }: RiverProps) {
           <button
             key={index}
             className={`river-tile-button ${discard.optimal ? '' : 'suboptimal'}`}
-            onClick={() => {
-              if (!discard.optimal) onSelect(discard);
-            }}
-            disabled={discard.optimal}
-            title={discard.optimal ? undefined : 'Click to view acceptance analysis'}
-            aria-label={`Discard ${index + 1}: ${tileLabel(discard.chosenTile)}${discard.optimal ? '' : ', suboptimal, click for analysis'}`}
+            onClick={() => onSelect(discard)}
+            title="Click to view acceptance analysis"
+            aria-label={`Discard ${index + 1}: ${tileLabel(discard.chosenTile)}${discard.optimal ? '' : ', suboptimal'}, click for analysis`}
           >
             <TileImage tile={discard.chosenTile} incorrect={!discard.optimal} />
           </button>
